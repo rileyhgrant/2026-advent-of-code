@@ -22,3 +22,14 @@ let result =
   |> List.fold_left (fun acc entry -> acc * int_of_string (fst entry)) 1
 
 let () = Printf.printf "Part 1: %d\n" result
+
+(* Part 2 *)
+let entries =
+  hash_table |> Hashtbl.to_seq |> List.of_seq
+  |> List.sort (fun a b -> compare (snd a) (snd b))
+
+let result =
+  entries |> List.take 3
+  |> List.fold_left (fun acc entry -> acc * int_of_string (fst entry)) 1
+
+let () = Printf.printf "Part 2: %d\n" result
