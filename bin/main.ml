@@ -10,10 +10,13 @@ let args =
 (* ----- *)
 
 let run_day01 () =
+  Printf.printf "\n--- Day 01 ---\n";
   ignore (Aoc2026.Day01.part1 ());
   ignore (Aoc2026.Day01.part2 ())
 
-let run_day02 () = ignore (Aoc2026.Day02.part1 ())
+let run_day02 () =
+  Printf.printf "\n--- Day 02 ---\n";
+  ignore (Aoc2026.Day02.part1 ())
 
 (* ----- *)
 
@@ -47,7 +50,7 @@ let main () =
   let selection = parse_args () in
 
   Printf.printf "\n====================\n";
-  Printf.printf "Advent of Code 2026!\n\n";
+  Printf.printf "Advent of Code 2026!\n";
 
   match selection with
   | None -> run_all_days ()
