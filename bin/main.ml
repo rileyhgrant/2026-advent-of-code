@@ -1,35 +1,50 @@
-let input = "input/day01.txt"
-let lines = In_channel.with_open_text input In_channel.input_lines
-(**)
+let selected_day = ref None
 
-let first_line = List.hd lines
-let hash_table = Hashtbl.create 1024
+let args =
+  [
+    ( "--day",
+      Arg.Int (fun day -> selected_day := Some day),
+      "Specify the day to run" );
+  ]
 
-let () =
-  lines
-  |> List.iter (fun line ->
-      match Hashtbl.find_opt hash_table line with
-      | Some n -> Hashtbl.replace hash_table line (n + 1)
-      | None -> Hashtbl.add hash_table line 1)
+let run_day01 () =
+  ignore (Aoc2026.Day01.part1 ());
+  ignore (Aoc2026.Day01.part2 ())
 
-(* Part 1 *)
-let entries =
-  hash_table |> Hashtbl.to_seq |> List.of_seq
-  |> List.sort (fun a b -> compare (snd b) (snd a))
+let implemented_days = [ (1, run_day01) ]
 
-let result =
-  entries |> List.take 3
-  |> List.fold_left (fun acc entry -> acc * int_of_string (fst entry)) 1
+let run_single_day requested_day =
+  match List.assoc_opt requested_day implemented_days with
+  | Some day_func -> day_func ()
+  | None ->
+      Printf.printf "Day %d is not implemented yet!\n" requested_day;
+      exit 1
 
-let () = Printf.printf "Part 1: %d\n" result
+let run_all_days () =
+  List.iter (fun (_day, day_func) -> day_func ()) implemented_days
 
-(* Part 2 *)
-let entries =
-  hash_table |> Hashtbl.to_seq |> List.of_seq
-  |> List.sort (fun a b -> compare (snd a) (snd b))
+let parse_args () =
+  let selected_day = ref None in
 
-let result =
-  entries |> List.take 3
-  |> List.fold_left (fun acc entry -> acc * int_of_string (fst entry)) 1
+  let select_day day = selected_day := Some day in
 
-let () = Printf.printf "Part 2: %d\n" result
+  let reject_argument argument =
+    raise (Arg.Bad ("Unexpected arg!: " ^ argument))
+  in
+
+  let options = [ ("--day", Arg.Int select_day, "Run the specified day") ] in
+
+  Arg.parse options reject_argument "Usage: aoc2026 [--day NN]";
+  !selected_day
+
+let main () =
+  let selection = parse_args () in
+
+  Printf.printf "\n====================\n";
+  Printf.printf "Advent of Code 2026!\n\n";
+
+  match selection with
+  | None -> run_all_days ()
+  | Some day -> run_single_day day
+
+let () = main ()
