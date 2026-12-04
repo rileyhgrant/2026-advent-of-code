@@ -7,11 +7,17 @@ let args =
       "Specify the day to run" );
   ]
 
+(* ----- *)
+
 let run_day01 () =
   ignore (Aoc2026.Day01.part1 ());
   ignore (Aoc2026.Day01.part2 ())
 
-let implemented_days = [ (1, run_day01) ]
+let run_day02 () = ignore (Aoc2026.Day02.part1 ())
+
+(* ----- *)
+
+let implemented_days = [ (1, run_day01); (2, run_day02) ]
 
 let run_single_day requested_day =
   match List.assoc_opt requested_day implemented_days with
