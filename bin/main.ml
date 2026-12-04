@@ -16,7 +16,8 @@ let run_day01 () =
 
 let run_day02 () =
   Printf.printf "\n--- Day 02 ---\n";
-  ignore (Aoc2026.Day02.part1 ())
+  ignore (Aoc2026.Day02.part1 ());
+  ignore (Aoc2026.Day02.part2 ())
 
 (* ----- *)
 
